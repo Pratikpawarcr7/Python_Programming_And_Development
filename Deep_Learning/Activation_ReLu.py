@@ -1,0 +1,40 @@
+import numpy as np
+
+def ReLu(z):
+    return max(0,z)
+
+def Marvellous_Neuron_Forward(input,weights,bias):
+
+    print("Inputs Are (X) : ",input)
+    print("Weights Are (W) : ",weights)
+    print("bias (b) : ",bias)
+
+
+    z = 0
+
+    for i in range(len(input)):
+        z = z + (input[i]*weights[i])
+
+    z = z + bias
+
+    # z = sum(w * x for w, x in zip(weights,inputs)) + bias
+
+    print("Weighted Sum : ",z)
+
+    y = ReLu(z)
+
+    return y
+
+def main():
+    print("------------------Marvellous Neural Network-----------------")
+
+    input = [1.0,2.0,3.0]
+    weight = [0.6,0.4,-0.2]
+    bias = 0.5
+
+    result = Marvellous_Neuron_Forward(input,weight,bias)
+
+    print("Prediacted result : ",result)
+
+if __name__ == "__main__":
+    main()
